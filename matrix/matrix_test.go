@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/itsubaki/decomp/matrix"
+	"github.com/itsubaki/decomposition/matrix"
 )
 
 func ExampleMatrix_IsDiagonal() {

@@ -1,11 +1,11 @@
-package decomp
+package decomposition
 
 import (
 	"math"
 	"math/cmplx"
 
-	"github.com/itsubaki/decomp/epsilon"
-	"github.com/itsubaki/decomp/matrix"
+	"github.com/itsubaki/decomposition/epsilon"
+	"github.com/itsubaki/decomposition/matrix"
 )
 
 // QR performs the QR decomposition of matrix a using the Modified Gram-Schmidt process.

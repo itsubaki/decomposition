@@ -1,10 +1,10 @@
-package decomp_test
+package decomposition_test
 
 import (
 	"testing"
 
-	"github.com/itsubaki/decomp"
-	"github.com/itsubaki/decomp/matrix"
+	"github.com/itsubaki/decomposition"
+	"github.com/itsubaki/decomposition/matrix"
 )
 
 func TestHessenberg(t *testing.T) {
@@ -45,7 +45,7 @@ func TestHessenberg(t *testing.T) {
 	}
 
 	for _, c := range cases {
-		Q, T := decomp.Hessenberg(c.in)
+		Q, T := decomposition.Hessenberg(c.in)
 
 		if !Q.IsUnitary() {
 			t.Errorf("Q is not unitary")

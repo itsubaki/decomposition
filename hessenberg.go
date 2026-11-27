@@ -1,9 +1,9 @@
-package decomp
+package decomposition
 
 import (
 	"math/cmplx"
 
-	"github.com/itsubaki/decomp/matrix"
+	"github.com/itsubaki/decomposition/matrix"
 )
 
 // Hessenberg performs the Hessenberg decomposition of matrix a using Householder transformations.

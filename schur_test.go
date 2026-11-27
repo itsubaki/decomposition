@@ -1,10 +1,10 @@
-package decomp_test
+package decomposition_test
 
 import (
 	"testing"
 
-	"github.com/itsubaki/decomp"
-	"github.com/itsubaki/decomp/matrix"
+	"github.com/itsubaki/decomposition"
+	"github.com/itsubaki/decomposition/matrix"
 )
 
 func TestSchur(t *testing.T) {
@@ -58,12 +58,12 @@ func TestSchur(t *testing.T) {
 		},
 	}
 
-	for _, qr := range []decomp.QRFunc{
-		decomp.QR,
-		decomp.QRHH,
+	for _, qr := range []decomposition.QRFunc{
+		decomposition.QR,
+		decomposition.QRHH,
 	} {
 		for _, c := range cases {
-			Q, T := decomp.Schur(c.in, qr, 20)
+			Q, T := decomposition.Schur(c.in, qr, 20)
 
 			if !Q.IsUnitary() {
 				t.Errorf("Q is not unitary")

@@ -1,6 +1,6 @@
-package decomp
+package decomposition
 
-import "github.com/itsubaki/decomp/matrix"
+import "github.com/itsubaki/decomposition/matrix"
 
 // QRFunc is a function type that performs QR decomposition on a given matrix.
 // It returns Q (orthonormal columns) and R (upper triangular) such that A = Q * R.

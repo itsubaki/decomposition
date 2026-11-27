@@ -1,11 +1,11 @@
-package decomp
+package decomposition
 
 import (
 	"math"
 	"math/cmplx"
 
-	"github.com/itsubaki/decomp/epsilon"
-	"github.com/itsubaki/decomp/matrix"
+	"github.com/itsubaki/decomposition/epsilon"
+	"github.com/itsubaki/decomposition/matrix"
 )
 
 // EigenQR performs eigen decomposition of a matrix using the Schur decomposition.

@@ -1,8 +1,8 @@
-package decomp
+package decomposition
 
 import (
-	"github.com/itsubaki/decomp/epsilon"
-	"github.com/itsubaki/decomp/matrix"
+	"github.com/itsubaki/decomposition/epsilon"
+	"github.com/itsubaki/decomposition/matrix"
 )
 
 type ParlettF func(z complex128) complex128

@@ -1,4 +1,4 @@
-package decomp_test
+package decomposition_test
 
 import (
 	"fmt"
@@ -7,9 +7,9 @@ import (
 	"math/rand/v2"
 	"testing"
 
-	"github.com/itsubaki/decomp"
-	"github.com/itsubaki/decomp/epsilon"
-	"github.com/itsubaki/decomp/matrix"
+	"github.com/itsubaki/decomposition"
+	"github.com/itsubaki/decomposition/epsilon"
+	"github.com/itsubaki/decomposition/matrix"
 )
 
 func rx(theta float64) *matrix.Matrix {
@@ -55,9 +55,9 @@ func ExampleQR_rank1() {
 		[]complex128{3, 6, 9},
 	)
 
-	for _, qr := range []decomp.QRFunc{
-		decomp.QR,
-		decomp.QRHH,
+	for _, qr := range []decomposition.QRFunc{
+		decomposition.QR,
+		decomposition.QRHH,
 	} {
 		_, r := qr(a)
 		for i, row := range r.Seq2() {
@@ -174,9 +174,9 @@ func TestQR(t *testing.T) {
 		},
 	}
 
-	for _, qr := range []decomp.QRFunc{
-		decomp.QR,
-		decomp.QRHH,
+	for _, qr := range []decomposition.QRFunc{
+		decomposition.QR,
+		decomposition.QRHH,
 	} {
 		for _, c := range cases {
 			Q, R := qr(c.in)

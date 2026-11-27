@@ -1,4 +1,4 @@
-package decomp_test
+package decomposition_test
 
 import (
 	"fmt"
@@ -7,8 +7,8 @@ import (
 	"math/rand/v2"
 	"testing"
 
-	"github.com/itsubaki/decomp"
-	"github.com/itsubaki/decomp/matrix"
+	"github.com/itsubaki/decomposition"
+	"github.com/itsubaki/decomposition/matrix"
 )
 
 func ExampleEigenJacobi_pow0p5() {
@@ -17,7 +17,7 @@ func ExampleEigenJacobi_pow0p5() {
 		[]complex128{1, 0},
 	)
 
-	V, D := decomp.EigenJacobi(x, 10)
+	V, D := decomposition.EigenJacobi(x, 10)
 	D.Fdiag(func(v complex128) complex128 { return cmplx.Pow(v, 0.5) })
 
 	sqrtx := matrix.MatMul(V, D, V.Dagger())
@@ -40,7 +40,7 @@ func ExampleEigenJacobi_pow1p5() {
 		[]complex128{1, 0},
 	)
 
-	V, D := decomp.EigenJacobi(x, 10)
+	V, D := decomposition.EigenJacobi(x, 10)
 	D.Fdiag(func(v complex128) complex128 { return cmplx.Pow(v, 1.5) })
 
 	x1p5 := matrix.MatMul(V, D, V.Dagger())
@@ -59,7 +59,7 @@ func ExampleEigenJacobi_pow1p5() {
 
 func ExampleEigenJacobi_exp() {
 	exp := func(x *matrix.Matrix, theta float64) *matrix.Matrix {
-		V, D := decomp.EigenJacobi(x, 10)
+		V, D := decomposition.EigenJacobi(x, 10)
 		D.Fdiag(func(v complex128) complex128 { return cmplx.Exp(-1i * complex(theta/2, 0) * v) })
 		return matrix.MatMul(V, D, V.Dagger())
 	}
@@ -96,12 +96,12 @@ func TestEigenQR(t *testing.T) {
 		},
 	}
 
-	for _, qr := range []decomp.QRFunc{
-		decomp.QR,
-		decomp.QRHH,
+	for _, qr := range []decomposition.QRFunc{
+		decomposition.QR,
+		decomposition.QRHH,
 	} {
 		for _, c := range cases {
-			P, D := decomp.EigenQR(c.in, qr, 20)
+			P, D := decomposition.EigenQR(c.in, qr, 20)
 
 			if !D.IsDiagonal() {
 				t.Errorf("D is not diagonal")
@@ -175,7 +175,7 @@ func TestEigenUpperT(t *testing.T) {
 	}
 
 	for _, c := range cases {
-		P, D := decomp.EigenUpperTriangular(c.in)
+		P, D := decomposition.EigenUpperTriangular(c.in)
 
 		if !D.IsDiagonal() {
 			t.Errorf("D is not diagonal")
@@ -244,7 +244,7 @@ func TestEigenJacobi(t *testing.T) {
 			t.Errorf("input is not Hermitian")
 		}
 
-		V, D := decomp.EigenJacobi(c.in, 10)
+		V, D := decomposition.EigenJacobi(c.in, 10)
 
 		if !V.IsUnitary() {
 			t.Errorf("V * V^dagger does not equal I")

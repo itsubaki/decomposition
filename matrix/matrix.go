@@ -5,7 +5,7 @@ import (
 	"iter"
 	"math/cmplx"
 
-	"github.com/itsubaki/decomp/epsilon"
+	"github.com/itsubaki/decomposition/epsilon"
 )
 
 // Matrix is a matrix of complex128.

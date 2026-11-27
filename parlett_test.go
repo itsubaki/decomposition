@@ -1,15 +1,15 @@
-package decomp_test
+package decomposition_test
 
 import (
 	"fmt"
 	"math/cmplx"
 
-	"github.com/itsubaki/decomp"
-	"github.com/itsubaki/decomp/matrix"
+	"github.com/itsubaki/decomposition"
+	"github.com/itsubaki/decomposition/matrix"
 )
 
 func ExampleParlett() {
-	pow := func(p complex128) (decomp.ParlettF, decomp.ParlettF) {
+	pow := func(p complex128) (decomposition.ParlettF, decomposition.ParlettF) {
 		return func(z complex128) complex128 {
 				return cmplx.Pow(z, p)
 			}, func(z complex128) complex128 {
@@ -24,7 +24,7 @@ func ExampleParlett() {
 	)
 
 	f, df := pow(2)
-	t2 := decomp.Parlett(t, f, df)
+	t2 := decomposition.Parlett(t, f, df)
 	fmt.Println(t2.Equal(matrix.MatMul(t, t)))
 
 	// Output:

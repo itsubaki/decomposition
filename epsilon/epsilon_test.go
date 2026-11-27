@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/itsubaki/decomp/epsilon"
+	"github.com/itsubaki/decomposition/epsilon"
 )
 
 func ExampleIsZero() {
